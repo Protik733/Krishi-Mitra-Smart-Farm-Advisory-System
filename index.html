@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Krishi Mitra - Smart Farm Advisory System</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="container">
+
+    <!-- FRONT / HERO -->
+    <section class="front-page" id="front-page-main">
+      <img src="project.webp" alt="Smart Farmer using digital advisory system" class="hero-image" id="hero-image">
+      <header class="header">
+        <h1 id="site-title">🌾 Krishi Mitra</h1>
+        <p id="site-subtitle">Smart Farm Advisory System | স্মার্ট কৃষি পরামর্শ ব্যবস্থা | स्मार्ट कृषि परामर्श प्रणाली</p>
+        <p class="helpline-text" id="helpline">📞 Helpline: 1800-123-4567</p>
+      </header>
+    </section>
+
+    <!-- LANGUAGE SELECT -->
+    <section class="language-select" id="language-section">
+      <h2 id="lang-select-heading">Select Your Language | আপনার ভাষা নির্বাচন করুন | अपनी भाषा चुनें</h2>
+      <div class="language-options">
+        <button id="lang-en" onclick="setLanguage('en')">English</button>
+        <button id="lang-hi" onclick="setLanguage('hi')">Hindi | हिंदी</button>
+        <button id="lang-bn" onclick="setLanguage('bn')">Bengali | বাংলা</button>
+      </div>
+    </section>
+
+    <!-- APP -->
+    <div id="app-container" style="display:none;">
+
+      <h2 class="main-feature-heading" id="features-title">✨ Key Features | মূল বৈশিষ্ট্য | मुख्य विशेषताएँ</h2>
+
+      <!-- FEATURES GRID -->
+      <section class="features" id="all-features-view">
+        <div class="feature-card" onclick="showFeature(1)"><h3 id="card-1">1. 🌱 Fertilizer Recommendation</h3><p class="click-info" id="card-1-sub">Click to open</p></div>
+        <div class="feature-card" onclick="showFeature(2)"><h3 id="card-2">2. 🐞 Pesticide Guide</h3><p class="click-info" id="card-2-sub">Click to open</p></div>
+        <div class="feature-card" onclick="showFeature(3)"><h3 id="card-3">3. 📈 Market Price Analysis</h3><p class="click-info" id="card-3-sub">Click to open</p></div>
+        <div class="feature-card" onclick="showFeature(4)"><h3 id="card-4">4. 💰 Profit Calculator</h3><p class="click-info" id="card-4-sub">Click to open</p></div>
+        <div class="feature-card" onclick="showFeature(5)"><h3 id="card-5">5. 💧 Soil & Weather Advisory</h3><p class="click-info" id="card-5-sub">Click to open</p></div>
+        <div class="feature-card" onclick="showFeature(6)"><h3 id="card-6">6. 🌾 Certified Seed Recommendation</h3><p class="click-info" id="card-6-sub">Click to open</p></div>
+        <div class="feature-card" onclick="showFeature(7)"><h3 id="card-7">7. 🏛 Govt. Schemes & Subsidies</h3><p class="click-info" id="card-7-sub">Click to open</p></div>
+        <div class="feature-card" onclick="showFeature(8)"><h3 id="card-8">8. 🧑‍🌾 Expert Connect</h3><p class="click-info" id="card-8-sub">Click to open</p></div>
+      </section>
+
+      <!-- SINGLE FEATURE AREA (contains forms for all features, hidden / shown by JS) -->
+      <section class="single-feature-tab" id="single-feature-view" style="display:none;">
+        <button class="back-button" id="btn-back" onclick="backToMenu()">⬅️ Back to Menu</button>
+
+        <!-- 1. Fertilizer -->
+        <div id="feature-1" class="tab-content" style="display:none;">
+          <h3 id="f1-title">🌱 Fertilizer Recommendation</h3>
+          <input type="text" id="f1-crop" placeholder="Crop Name">
+          <input type="number" id="f1-land" placeholder="Land Area (Acres)">
+          <select id="f1-soil">
+            <option value="">Select Soil Type (optional)</option>
+            <option value="Loamy">Loamy</option>
+            <option value="Sandy">Sandy</option>
+            <option value="Clay">Clay</option>
+            <option value="Silty">Silty</option>
+          </select>
+          <button id="f1-get" onclick="calculateFertilizer()">Get Recommendation</button>
+        </div>
+
+        <!-- 2. Pesticide -->
+        <div id="feature-2" class="tab-content" style="display:none;">
+          <h3 id="f2-title">🐞 Pesticide Guide</h3>
+          <input type="text" id="f2-crop" placeholder="Crop Name">
+          <input type="text" id="f2-symptom" placeholder="Main Symptom / Pest (optional)">
+          <button id="f2-get" onclick="showPesticideGuide()">Show Pesticide Guide</button>
+        </div>
+
+        <!-- 3. Market Price Analysis -->
+        <div id="feature-3" class="tab-content" style="display:none;">
+          <h3 id="f3-title">📈 Market Price Analysis</h3>
+          <input type="text" id="f3-crop" placeholder="Crop Name">
+          <select id="f3-state">
+            <option value="">Select State (for mandi / regional context)</option>
+          </select>
+          <button id="f3-get" onclick="showMarketPrice()">Analyze Price</button>
+        </div>
+
+        <!-- 4. Profit Calculator -->
+        <div id="feature-4" class="tab-content" style="display:none;">
+          <h3 id="f4-title">💰 Profit Calculator</h3>
+          <input type="text" id="f4-crop" placeholder="Crop Name">
+          <input type="number" id="f4-land" placeholder="Land Area (Acres)">
+          <input type="number" id="f4-cost" placeholder="Total Cost (Rs.)">
+          <button id="f4-get" onclick="calculateProfit()">Calculate Profit</button>
+        </div>
+
+        <!-- 5. Soil & Weather Advisory -->
+        <div id="feature-5" class="tab-content" style="display:none;">
+          <h3 id="f5-title">💧 Soil & Weather Advisory</h3>
+          <input type="text" id="f5-crop" placeholder="Crop Name">
+          <select id="f5-soil">
+            <option value="">Select Soil Type</option>
+            <option value="Loamy">Loamy</option>
+            <option value="Sandy">Sandy</option>
+            <option value="Clay">Clay</option>
+            <option value="Silty">Silty</option>
+          </select>
+          <input type="number" id="f5-ph" placeholder="pH Value (Optional)">
+          <input type="number" id="f5-temp" placeholder="Temperature (°C)">
+          <select id="f5-state">
+            <option value="">Select State</option>
+          </select>
+          <button id="f5-get" onclick="showSoilWeatherAdvisory()">Check Advisory</button>
+        </div>
+
+        <!-- 6. Seed Recommendation -->
+        <div id="feature-6" class="tab-content" style="display:none;">
+          <h3 id="f6-title">🌾 Certified Seed Recommendation</h3>
+          <input type="text" id="f6-crop" placeholder="Crop Name">
+          <select id="f6-landtype">
+            <option value="Dry">Dry</option>
+            <option value="Wet">Wet</option>
+            <option value="Medium">Medium</option>
+          </select>
+          <select id="f6-season">
+            <option value="Kharif">Kharif</option>
+            <option value="Rabi">Rabi</option>
+            <option value="Zaid">Zaid</option>
+          </select>
+          <button id="f6-get" onclick="showSeedRecommendation()">Get Seed Info</button>
+        </div>
+
+        <!-- 7. Govt Schemes -->
+        <div id="feature-7" class="tab-content" style="display:none;">
+          <h3 id="f7-title">🏛 Govt. Schemes & Subsidies</h3>
+          <select id="f7-state">
+            <option value="">Select State</option>
+          </select>
+          <input type="text" id="f7-crop" placeholder="Crop Name (optional)">
+          <button id="f7-get" onclick="showGovtSchemes()">Check Schemes</button>
+        </div>
+
+        <!-- 8. Expert Connect -->
+        <div id="feature-8" class="tab-content" style="display:none;">
+          <h3 id="f8-title">🧑‍🌾 Expert Connect</h3>
+          <input type="text" id="f8-crop" placeholder="Crop Name">
+          <input type="text" id="f8-problem" placeholder="Problem (Pest/Disease)">
+          <input type="text" id="f8-phone" placeholder="Phone/Contact (optional)">
+          <button id="f8-get" onclick="showExpertContact()">Connect Expert</button>
+        </div>
+
+      </section>
+
+      <!-- Result area (shared) -->
+      <section class="result-area" id="result-output">
+        <p id="result-default">Enter details above and click the button to see the result.</p>
+      </section>
+
+    </div> <!-- end app-container -->
+
+  </main>
+
+  <footer class="footer">
+    <p id="footer-text">© 2025 Krishi Mitra. Designed with HTML, CSS & JavaScript.</p>
+  </footer>
+
+  <!-- Link to script (will provide in next message) -->
+  <script src="script.js"></script>
+</body>
+</html>

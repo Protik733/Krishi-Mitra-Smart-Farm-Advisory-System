@@ -1,0 +1,90 @@
+/* style.css - Krishi Mitra (complete UI) */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans:wght@400;700&display=swap');
+
+:root{
+  --green:#4CAF50;
+  --dark-green:#00796B;
+  --muted:#f4f8f4;
+  --accent:#FFC107;
+}
+
+*{box-sizing:border-box}
+body{
+  font-family: 'Baloo Da 2','Noto Sans',sans-serif;
+  margin:0; padding:0;
+  background:var(--muted); color:#222;
+  -webkit-font-smoothing:antialiased;
+}
+.container{max-width:1000px;margin:28px auto;padding:0 18px;}
+
+.front-page{
+  text-align:center;background:#fff;padding:18px 0 0;border-radius:10px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);margin-bottom:26px;
+}
+.hero-image{max-width:80%;height:auto;border-radius:8px;margin-bottom:-10px}
+.header{background:var(--green);color:#fff;padding:18px;border-radius:0 0 10px 10px}
+.header h1{margin:0 0 6px;font-size:2.2rem}
+.header p{margin:0;font-size:1.02rem}
+.helpline-text{font-weight:700;margin-top:10px}
+
+.language-select{
+  text-align:center;background:#fff;padding:26px;border-radius:10px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.04);margin-bottom:26px;border:1px solid #dcedc8;
+}
+.language-select h2{color:var(--dark-green);margin-bottom:16px;font-size:1.3rem}
+.language-options button{
+  background:var(--green); color:#fff;border:none;padding:12px 22px;margin:6px;border-radius:8px;
+  cursor:pointer;font-weight:700;font-size:1rem;transition:transform .12s,background .12s;
+}
+.language-options button:hover{transform:translateY(-3px);background:#2e7d32}
+
+.main-feature-heading{ text-align:center;color:var(--dark-green);font-size:2rem;margin-top:0;margin-bottom:18px;padding-bottom:8px;border-bottom:3px solid #E0F2F1;}
+
+.features{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;
+}
+.feature-card{
+  background:#fff;border:1px solid #e6eee6;border-radius:8px;padding:16px;height:140px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.06);transition:transform .14s,box-shadow .14s;
+}
+.feature-card:hover{transform:scale(1.03);box-shadow:0 8px 20px rgba(0,0,0,0.09);border-color:var(--green)}
+.feature-card h3{margin:0;font-size:1.05rem}
+.click-info{color:#555;font-style:italic;margin-top:8px;font-size:.92rem}
+
+/* single feature area */
+.single-feature-tab{
+  display:none;background:#fff;padding:22px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.04);border:1px solid #e8f5e9;margin-top:18px;
+}
+.back-button{
+  background:var(--accent);color:#222;border:none;padding:10px 18px;border-radius:6px;cursor:pointer;font-weight:700;margin-bottom:16px;
+}
+.back-button:hover{background:#ffb300}
+.tab-content h3{color:var(--dark-green);margin-top:0;margin-bottom:14px}
+.tab-content input,.tab-content select,.tab-content button{
+  width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;margin-bottom:12px;font-size:1rem;
+}
+.tab-content button{background:var(--green);color:#fff;border:none;font-weight:800;cursor:pointer}
+.tab-content button:hover{background:#2e7d32}
+
+/* result area */
+.result-area{
+  background:#fbfbfb;padding:18px;border-radius:8px;border-left:5px solid var(--dark-green);margin-top:18px;box-shadow:inset 0 1px 3px rgba(0,0,0,0.03);
+}
+.result-area p{margin:0}
+.result-item{margin-bottom:10px}
+.result-item h4{margin:0 0 6px 0;color:var(--dark-green)}
+.advice{background:#fffbe6;padding:10px;border-radius:6px;border-left:4px solid var(--accent);margin-top:8px}
+.error{background:#fff0f0;padding:10px;border-radius:6px;border-left:4px solid #e53935;color:#a30202}
+
+/* footer */
+.footer{margin-top:24px;text-align:center;padding:16px;background:var(--dark-green);color:#fff;border-radius:6px}
+.footer p{margin:0;font-size:.95rem}
+
+/* small screens */
+@media (max-width:600px){
+  .hero-image{max-width:96%}
+  .header h1{font-size:1.6rem}
+  .language-options button{padding:10px 14px;margin:6px 6px}
+  .features{gap:12px}
+}
